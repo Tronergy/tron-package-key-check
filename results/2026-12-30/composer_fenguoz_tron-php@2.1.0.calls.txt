@@ -1,0 +1,7 @@
+CALL ok     new client
+CALL ok     new TRX
+CALL ok     generateAddress
+CALL ok     privateKeyToAddress
+CALL ok     transfer TRX
+CALL ok     new TRC20
+CALL ok     transfer token

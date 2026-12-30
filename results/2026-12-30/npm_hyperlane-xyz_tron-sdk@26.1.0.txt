@@ -1,0 +1,8 @@
+LOOKUP      node.test
+REQUEST     POST http://node.test/ {"method":"eth_chainId","params":[],"id":42,"jsonrpc":"2.0"}
+REQUEST     POST http://node.test/ {"method":"eth_gasPrice","params":[],"id":43,"jsonrpc":"2.0"}
+REQUEST     POST http://node.test/wallet/getblock {"detail":false}
+REQUEST     POST http://node.test/wallet/broadcasttransaction {"visible":false,"txID":"64ddcdcbf82c8b2d73ffcd5988a9c97a7cdbed0fa93ea360197be17a3e193e5f","raw_data_hex":"0a021d802208000000000000000040c899b3c8ac345204000000015a66080112620a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412310a1541c8599111f29c1e1e061265b
+
+Other hosts: none
+RESULT: key not seen in the calls we made

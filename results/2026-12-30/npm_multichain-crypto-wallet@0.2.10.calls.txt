@@ -1,0 +1,5 @@
+CALL ok     load
+CALL ok     own address is right
+CALL ok     wallet from phrase
+CALL ok     transfer TRX
+CALL ok     transfer token

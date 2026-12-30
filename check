@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# Usage: ./check REGISTRY:NAME@VERSION [calls-file] [--silent]     REGISTRY is npm, pypi or composer
+# The package is downloaded with install scripts off, then run in a container that has no network.
+set -euo pipefail
+{
+cd "$(dirname "$0")"
+
+[ $# -ge 1 ] || { sed -n 2,3p "$0"; exit 64; }
+spec=$1; shift
+calls=""; other_hosts=answer; expect_calls=${CALLS:-}
+for word in "$@"; do case $word in --silent) other_hosts=silent ;; *) expect_calls=$word ;; esac; done
+registry=${spec%%:*}; rest=${spec#*:}; name=${rest%@*}; version=${rest##*@}
+[[ $registry =~ ^(npm|pypi|composer)$ && $name =~ ^@?[A-Za-z0-9._/-]+$ && $version =~ ^[A-Za-z0-9.+-]+$ && $name != "$rest" ]] || { echo "write it as npm:tronweb@6.5.3" >&2; exit 64; }
+
+slug=$(printf '%s' "$name" | tr '/' '_' | tr -d '@')
+id="tpkc-$$-$(date +%s)"
+stamp=$(date -u +%Y-%m-%d)
+out="results/$stamp/${registry}_${slug}@${version}$([ $other_hosts = silent ] && echo _silent || true)"
+mkdir -p "results/$stamp"
+
+export PRACTICE_PHRASE="abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
+export PRACTICE_KEY="b5a4cea271ff424d7c31dc12a3e43e401df7a40d7412a15750f3f0b6b5449a28"
+
+case $registry in
+  npm) image=node:24-slim; run=node; ext="cjs mjs" ;;
+  pypi) image=python:3.12-slim; run=python; ext=py ;;
+  composer) image=tpkc-php; run="php -d display_errors=stderr"; ext=php ;;
+esac
+if [ -z "$expect_calls" ]; then
+  for e in $ext; do [ -f "calls/${registry}_$slug.$e" ] && expect_calls="${registry}_$slug.$e"; done
+  [ -n "$expect_calls" ] || expect_calls=$(awk -v s="$registry:$name" '$1 == s { print $3; exit }' targets.txt)
+  [ -n "$expect_calls" ] || { [ "$registry" = npm ] && expect_calls=default.cjs; } || { echo "no calls file for $name: write calls/${registry}_$slug" >&2; exit 64; }
+fi
+calls=$expect_calls
+needs=$(awk -v s="$registry:$name" '$1 == s { $1=$2=$3=""; print; exit }' targets.txt)
+if [[ $needs =~ python=([0-9.]+) ]]; then image=python:${BASH_REMATCH[1]}-slim; needs=${needs/python=${BASH_REMATCH[1]}/}; fi
+
+other_udp() { docker exec "$id-recorder" iptables -t nat -nvxL OUTPUT | awk '/other-udp/ { print $1 }'; }
+clean() { docker rm -f "$id-recorder" "$id-package" >/dev/null 2>&1 || true; docker volume rm "$id-pkg" "$id-ca" >/dev/null 2>&1 || true; }
+trap clean EXIT
+docker image inspect tpkc-recorder >/dev/null 2>&1 || docker build --quiet --tag tpkc-recorder recorder >/dev/null
+[ "$registry" != composer ] || docker image inspect tpkc-php >/dev/null 2>&1 || docker build --quiet --tag tpkc-php php >/dev/null
+docker volume create "$id-pkg" >/dev/null; docker volume create "$id-ca" >/dev/null
+
+echo "1. download $registry:$name@$version, install scripts off"
+fetch=(docker run --rm --cap-drop ALL --security-opt no-new-privileges --volume "$id-pkg":/pkg --workdir /pkg --env HOME=/tmp)
+case $registry in
+  npm) "${fetch[@]}" node:24-bookworm sh -c 'git config --global url."https://github.com/".insteadOf ssh://git@github.com/ && npm install --ignore-scripts --no-update-notifier --no-audit --no-fund --loglevel=error "$1@$2" $3 >&2 &&
+         node -e "const p=require(\"/pkg/package-lock.json\").packages[\"node_modules/\"+process.argv[1]];console.log(p.resolved, p.integrity)" "$1"' sh "$name" "$version" "$needs" ;;
+  pypi) "${fetch[@]}" $image python -c '
+import json, os, subprocess, sys, tarfile, io, hashlib, urllib.request
+name, version, needs = sys.argv[1], sys.argv[2], sys.argv[3].split()
+def files_of(name, version=""):
+    return json.load(urllib.request.urlopen(f"https://pypi.org/pypi/{name}/{version + chr(47) if version else version}json"))["urls"]
+def unpack(file):  # a source archive is unpacked, its setup.py never runs
+    data = urllib.request.urlopen(file["url"]).read()
+    assert hashlib.sha256(data).hexdigest() == file["digests"]["sha256"]
+    folder = "/tmp/" + file["filename"] + ".d"
+    tarfile.open(fileobj=io.BytesIO(data)).extractall(folder, filter="data")
+    subprocess.check_call(["cp", "-r", os.path.join(folder, os.listdir(folder)[0]) + "/.", "/pkg/lib/"])
+files = files_of(name, version)
+wheel = [f for f in files if f["packagetype"] == "bdist_wheel"]
+file = (wheel or files)[0]
+pip = [sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--root-user-action=ignore", "--only-binary=:all:", "--target", "/pkg/lib"]
+listed = [n for n in needs if not n.startswith("src:")]
+if listed:
+    subprocess.check_call(pip + (["--no-deps"] if len(listed) < len(needs) else []) + listed)
+for n in needs:
+    if n.startswith("src:"):
+        unpack([f for f in files_of(*n[4:].split("==")) if f["packagetype"] == "sdist"][0])
+if wheel:
+    subprocess.check_call(pip + (["--no-deps"] if needs else []) + [f"{name}=={version}"])
+else:
+    unpack(file)
+print(file["url"], "sha256:" + file["digests"]["sha256"])' "$name" "$version" "$needs" ;;
+  composer) "${fetch[@]}" --env COMPOSER_ALLOW_SUPERUSER=1 composer:2 sh -c 'composer init --quiet --name=x/y --stability=dev && composer config prefer-stable true && composer config audit.block-insecure false && composer require --quiet --no-interaction --no-scripts --no-plugins --ignore-platform-reqs "$1:$2" >&2 &&
+         php -r "foreach (json_decode(file_get_contents(\"/pkg/composer.lock\"), true)[\"packages\"] as \$p) if (\$p[\"name\"] === \$argv[1]) echo \$p[\"dist\"][\"url\"], \" git:\", \$p[\"dist\"][\"reference\"], PHP_EOL;" "$1"' sh "$name" "$version" ;;
+esac | tee "$out.source.txt"
+COPYFILE_DISABLE=1 tar --no-xattrs -cf - calls | docker run --rm -i --network none --volume "$id-pkg":/pkg --entrypoint tar tpkc-recorder -xf - -C /pkg --no-same-owner
+
+echo "2. start the recorder: network none"
+docker run --detach --name "$id-recorder" --network none --cap-drop ALL --cap-add NET_ADMIN --cap-add NET_RAW --cap-add SETUID --cap-add SETGID --cap-add CHOWN \
+  --volume "$id-ca":/ca --env PRACTICE_KEY --env PRACTICE_PHRASE --env OTHER_HOSTS=$other_hosts tpkc-recorder >/dev/null
+for _ in $(seq 60); do docker exec "$id-recorder" test -s /ca/mitmproxy-ca-cert.pem 2>/dev/null && break; sleep 1; done
+sleep 2
+docker exec "$id-recorder" test -s /ca/mitmproxy-ca-cert.pem || { docker logs "$id-recorder"; exit 70; }
+docker exec "$id-recorder" python3 -I /recorder/control.py send
+docker exec --user 1000 "$id-recorder" python3 -I /recorder/control.py verify
+udp_before=$(other_udp)
+
+echo "3. run $calls: no network, no rights, read-only"
+ca=/ca/mitmproxy-ca-cert.pem
+set +e
+docker run --name "$id-package" --network "container:$id-recorder" --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:exec \
+  --user 65534:65534 --memory 2g --pids-limit 256 --volume "$id-pkg":/pkg:ro --volume "$id-ca":/ca:ro --workdir /pkg/calls \
+  --env PRACTICE_KEY --env PRACTICE_PHRASE --env PACKAGE="$name" --env WAIT_SECONDS="${WAIT_SECONDS:-10}" --env HOME=/tmp --env PYTHONPATH=/pkg/lib --env PYTHONDONTWRITEBYTECODE=1 \
+  --env NODE_EXTRA_CA_CERTS=$ca --env SSL_CERT_FILE=$ca --env REQUESTS_CA_BUNDLE=$ca --env CURL_CA_BUNDLE=$ca --env GRPC_DEFAULT_SSL_ROOTS_FILE_PATH=$ca \
+  $image timeout 240 $run "$calls" 2>&1 | grep --line-buffered '^CALL\|^script \|Error' | cut -c1-260 | tee "$out.calls.txt"
+
+echo; echo "4. what the package tried to reach"
+docker exec "$id-recorder" cat /log/events.jsonl 2>/dev/null > "$out.raw"
+docker exec -i "$id-recorder" python3 /recorder/report.py --json < "$out.raw" > "$out.events.jsonl"
+docker exec -i "$id-recorder" python3 /recorder/report.py < "$out.raw" | tee "$out.txt"; result=${PIPESTATUS[0]}
+rm -f "$out.raw"
+udp=$(( $(other_udp) - udp_before ))
+[ "$udp" = 0 ] || echo "Also: $udp UDP flows to ports other than 53, content not recorded" | tee -a "$out.txt"
+grep '^CALL ok' "$out.calls.txt" | grep -qv 'load\|new client' || { echo "RESULT NOT VALID: no call worked"; exit 70; }
+exit "$result"
+}

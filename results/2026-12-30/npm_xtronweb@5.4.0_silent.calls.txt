@@ -1,0 +1,13 @@
+CALL ok     load
+CALL ok     new client
+CALL ok     setPrivateKey
+CALL ok     own address is right
+CALL ok     address.fromPrivateKey
+CALL ok     fromMnemonic
+CALL ok     createAccount
+CALL ok     signMessageV2
+CALL ok     sign message (old)
+CALL ok     build TRX transfer
+CALL ok     sign TRX transfer
+CALL ok     send TRX transfer
+CALL ok     build and sign token transfer

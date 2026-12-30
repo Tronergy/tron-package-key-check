@@ -1,0 +1,1 @@
+https://files.pythonhosted.org/packages/da/58/ca53334fccef71c4bbbe65114164da618c41fb52c8b85d3f08a152fc20a6/tronpy-0.8.0-py3-none-any.whl sha256:0ea873a9760a5d8774604d82139d742fa7ba62777fe737b10585203812c673bd

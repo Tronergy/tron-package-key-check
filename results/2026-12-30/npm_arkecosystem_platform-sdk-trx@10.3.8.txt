@@ -1,0 +1,7 @@
+LOOKUP      api[.]shasta[.]trongrid[.]io
+REQUEST     POST https://api[.]shasta[.]trongrid[.]io/wallet/getnodeinfo 
+REQUEST     POST https://api[.]shasta[.]trongrid[.]io/wallet/getnodeinfo 
+REQUEST     POST https://api[.]shasta[.]trongrid[.]io/wallet/createtransaction {"to_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","amount":1000000}
+
+Other hosts: api[.]shasta[.]trongrid[.]io
+RESULT: key not seen in the calls we made

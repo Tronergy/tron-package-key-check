@@ -1,0 +1,7 @@
+LOOKUP      node.test
+REQUEST     POST http://node.test/wallet/getblock {"detail":false}
+REQUEST     POST http://node.test/wallet/broadcasttransaction {"visible":false,"txID":"cfe162d997d13d32b5fe5c867dba2e37fb7cd9330f881db0b4ebf4abd3791966","raw_data_hex":"0a021d8022080000000000000000409088b4c7ac345a66080112620a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412310a1541c8599111f29c1e1e061265b4af93ea1f274
+REQUEST     POST http://node.test/wallet/triggersmartcontract {"contract_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","function_selector":"transfer(address,uint256)","parameter":"000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c0000000000000000000000000000000000000000000000000
+
+Other hosts: none
+RESULT: key not seen in the calls we made

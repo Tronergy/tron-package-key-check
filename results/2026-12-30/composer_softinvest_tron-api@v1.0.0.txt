@@ -1,0 +1,9 @@
+LOOKUP      node.test
+REQUEST     POST http://node.test/wallet/createtransaction {"to_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","amount":1000000}
+REQUEST     POST http://node.test/wallet/broadcasttransaction {"visible":false,"txID":"e965e2ad26a2ee41c0fdf8c0f08acc116c7d1c1ab1cce80f46a40970bdddb250","raw_data":{"contract":[{"parameter":{"value":{"amount":1000000,"owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","to_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c"},"type_url":"type.googleap
+REQUEST     POST http://node.test/wallet/createtransaction {"to_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","amount":1000000}
+REQUEST     POST http://node.test/wallet/broadcasttransaction {"visible":false,"txID":"e965e2ad26a2ee41c0fdf8c0f08acc116c7d1c1ab1cce80f46a40970bdddb250","raw_data":{"contract":[{"parameter":{"value":{"amount":1000000,"owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","to_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c"},"type_url":"type.googleap
+REQUEST     POST http://node.test/wallet/triggerconstantcontract {"contract_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","function_selector":"decimals()","parameter":"","owner_address":"410000000000000000000000000000000000000000"}
+
+Other hosts: none
+RESULT: key not seen in the calls we made

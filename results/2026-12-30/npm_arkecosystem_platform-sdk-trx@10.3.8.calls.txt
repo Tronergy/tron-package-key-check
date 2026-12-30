@@ -1,0 +1,7 @@
+CALL ok     load
+CALL ok     make coin
+CALL ok     address from phrase
+CALL ok     private key from phrase
+CALL ok     key pair from phrase
+CALL ok     sign message
+CALL ok     sign transfer

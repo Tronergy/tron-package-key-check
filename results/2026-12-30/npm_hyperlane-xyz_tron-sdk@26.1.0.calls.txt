@@ -1,0 +1,6 @@
+CALL ok     load
+CALL ok     load runtime
+CALL ok     new TronWallet
+CALL ok     sign message
+CALL ok     send
+CALL ok     signer address is right

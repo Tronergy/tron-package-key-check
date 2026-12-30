@@ -1,0 +1,13 @@
+LOOKUP      node.test
+REQUEST     POST http://node.test/wallet/getblock {"detail":false}
+REQUEST     POST http://node.test/walletsolidity/getaccount {"address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c"}
+REQUEST     POST http://node.test/wallet/getaccountresource {"address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a"}
+REQUEST     POST http://node.test/wallet/broadcasttransaction {"visible":false,"txID":"e227b41a2a3ce98ab2be4c49dfef9990140b111f3881920f5f6669a1b8071767","raw_data_hex":"0a021d80220800000000000000004088ccbac7ac345a66080112620a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412310a1541c8599111f29c1e1e061265b4af93ea1f274
+REQUEST     POST http://node.test/wallet/triggerconstantcontract {"contract_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","function_selector":"transfer(address,uint256)","parameter":"000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c0000000000000000000000000000000000000000000000000
+REQUEST     POST http://node.test/wallet/getchainparameters 
+REQUEST     POST http://node.test/wallet/getaccountresource {"address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a"}
+REQUEST     POST http://node.test/wallet/getblock {"detail":false}
+REQUEST     POST http://node.test/wallet/broadcasttransaction {"visible":false,"txID":"92d1d43e9a295d99a3c71c19341ab59e635e342a00d9856f563dfdf11760be96","raw_data_hex":"0a021d80220800000000000000004088ccbac7ac345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541c8599111f29c1e1e061265b
+
+Other hosts: none
+RESULT: key not seen in the calls we made

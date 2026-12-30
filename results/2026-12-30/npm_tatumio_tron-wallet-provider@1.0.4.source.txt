@@ -1,0 +1,1 @@
+https://registry.npmjs.org/@tatumio/tron-wallet-provider/-/tron-wallet-provider-1.0.4.tgz sha512-8T/ULSZpakZmRWo2czppHY5t+7LWBygr1ctMzW3zbgGHRFoTZ8Y8wKvqzYiALvxnj3TQFSYzVPwKolVzkuQKLA==

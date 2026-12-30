@@ -1,0 +1,28 @@
+npm:tronweb 6.5.3 default.cjs
+npm:@bitgo-beta/sdk-coin-trx 1.0.1 npm_bitgo.cjs
+npm:@layerzerolabs/tron-utilities 3.0.168 npm_layerzerolabs_tron-utilities.cjs
+npm:@tetherto/wdk-wallet-tron 1.0.0-beta.21 npm_tetherto_wdk-wallet-tron.mjs
+npm:@bitgo/sdk-coin-trx 4.2.26 npm_bitgo.cjs
+npm:@arkecosystem/platform-sdk-trx 10.3.8 npm_arkecosystem_platform-sdk-trx.cjs
+npm:@tatumio/tron-wallet-provider 1.0.4 npm_tatumio_tron-wallet-provider.cjs reflect-metadata @tatumio/tatum
+npm:multichain-crypto-wallet 0.2.10 npm_multichain-crypto-wallet.cjs
+npm:@lifi/tron-devkit 1.0.1 npm_lifi_tron-devkit.mjs
+npm:tronbox 4.13.0 npm_tronbox.cjs
+npm:sunweb 1.1.0 npm_sunweb.cjs tronweb@2.10.1
+npm:@hyperlane-xyz/tron-sdk 26.1.0 npm_hyperlane-xyz_tron-sdk.mjs
+pypi:tronpy 0.8.0 pypi_tronpy.py tronpy[mnemonic]==0.8.0
+pypi:tronpytool 3.6.82 pypi_tronapi.py python=3.9 eth-abi==2.1.1 eth-account==0.5.9 eth-utils==1.10.0 eth-hash==0.3.3 eth-typing==2.3.0 eth-keys==0.3.4 eth-keyfile==0.5.1 eth-rlp==0.2.1 rlp==2.0.1 hexbytes==0.2.3 pycryptodome==3.20.0 cytoolz==0.12.3 toolz==0.12.1 requests==2.32.3 urllib3==2.2.3 idna==3.10 certifi==2024.8.30 charset-normalizer==3.4.0 base58==2.1.1 ecdsa==0.19.0 six==1.16.0 attrdict==2.0.1 setuptools==80.9.0 src:parsimonious==0.8.1 src:trx-utils beautifulsoup4==4.12.3 soupsieve==2.6 bitarray==2.9.2
+pypi:tronapi 3.1.6 pypi_tronapi.py python=3.9 eth-abi==2.1.1 eth-account==0.4.0 eth-utils==1.10.0 eth-hash==0.3.3 eth-typing==2.3.0 eth-keys==0.3.4 eth-keyfile==0.5.1 eth-rlp==0.2.1 rlp==2.0.1 hexbytes==0.2.3 pycryptodome==3.20.0 cytoolz==0.12.3 toolz==0.12.1 requests==2.32.3 urllib3==2.2.3 idna==3.10 certifi==2024.8.30 charset-normalizer==3.4.0 base58==2.1.1 ecdsa==0.19.0 six==1.16.0 attrdict==2.0.1 setuptools==80.9.0 src:parsimonious==0.8.1 src:trx-utils
+pypi:tronapi-JCO 3.2.3 pypi_tronapi.py python=3.9 eth-abi==2.1.1 eth-account==0.4.0 eth-utils==1.10.0 eth-hash==0.3.3 eth-typing==2.3.0 eth-keys==0.3.4 eth-keyfile==0.5.1 eth-rlp==0.2.1 rlp==2.0.1 hexbytes==0.2.3 pycryptodome==3.20.0 cytoolz==0.12.3 toolz==0.12.1 requests==2.32.3 urllib3==2.2.3 idna==3.10 certifi==2024.8.30 charset-normalizer==3.4.0 base58==2.1.1 ecdsa==0.19.0 six==1.16.0 attrdict==2.0.1 setuptools==80.9.0 src:parsimonious==0.8.1 src:trx-utils
+pypi:tron-sdk-py 0.3.0 pypi_tron-sdk-py.py python=3.9 base58==2.1.1 ecdsa==0.16.1 six==1.16.0 eth-abi==2.1.1 eth-utils==1.10.0 eth-hash==0.3.3 eth-typing==2.3.0 cytoolz==0.12.3 toolz==0.12.1 googleapis-common-protos==1.66.0 grpcio==1.71.0 protobuf==5.29.3 pycryptodome==3.20.0 setuptools==80.9.0 src:parsimonious==0.8.1
+composer:iexbase/tron-api v6.0.4 composer_iexbase_tron-api.php
+composer:fenguoz/tron-api 1.2.0 composer_classic.php
+composer:takpesar/tron v1.0.4 composer_takpesar_tron.php
+composer:fenguoz/tron-php 2.1.0 composer_fenguoz_tron-php.php
+composer:softinvest/tron-api v1.0.0 composer_classic.php
+composer:mrokwor/blockchain-sdk-php v1.2.8 composer_mrokwor_blockchain-sdk-php.php
+composer:alicompu/tron-api v1.2.0 composer_classic.php
+composer:zen-geeks/tron-api 5.0.2 composer_classic.php
+npm:tron-api 5.4.0 default.cjs
+npm:xtronweb 5.4.0 default.cjs
+npm:xtronweb 5.3.0 default.cjs

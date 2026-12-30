@@ -1,0 +1,5 @@
+CALL ok     load
+CALL ok     new client
+CALL ok     build TRX transfer
+CALL ok     sign for the side chain
+CALL ok     sign for the main chain

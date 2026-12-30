@@ -1,0 +1,5 @@
+CALL ok     load
+CALL ok     private_key_to_address
+CALL ok     sign_message
+CALL ok     sign_message_hash
+CALL ok     client signs a transaction

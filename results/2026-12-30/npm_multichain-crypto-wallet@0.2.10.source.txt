@@ -1,0 +1,1 @@
+https://registry.npmjs.org/multichain-crypto-wallet/-/multichain-crypto-wallet-0.2.10.tgz sha512-y1q1J2CZO/izsONLmrradzXLjw5irMXz8xcImnxhEgoWHt3eqax81iF25PC60HP4WawNwQJPnv0yUFDVfujQ/w==

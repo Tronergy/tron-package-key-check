@@ -1,0 +1,7 @@
+CALL ok     load
+CALL ok     init with own node
+CALL ok     use wallet provider
+CALL ok     own address is right
+CALL ok     private key from phrase
+CALL ok     address from phrase
+CALL ok     signAndBroadcast

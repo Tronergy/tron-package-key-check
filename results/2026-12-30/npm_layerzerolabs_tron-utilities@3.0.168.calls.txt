@@ -1,0 +1,5 @@
+CALL ok     load
+CALL ok     createTronWeb
+CALL ok     own address is right
+CALL ok     signTronTx
+CALL ok     signAndSendTronTransaction

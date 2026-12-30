@@ -1,0 +1,3 @@
+{"time": 1798669199.848, "kind": "lookup", "host": "node.test", "node": true, "key": []}
+{"time": 1798669200.034, "kind": "connection", "host": "node.test", "node": true, "port": 80, "ip": "198.18.0.3"}
+{"time": 1798669200.053, "kind": "request", "host": "node.test", "node": true, "scheme": "http", "method": "POST", "port": 80, "path": "/wallet/createtransaction", "body": "{\"owner_address\":\"41c8599111f29c1e1e061265b4af93ea1f274ad78a\",\"to_address\":\"41a614f803b6fd780986a42c78ec9c7f77e6ded13c\",\"amount\":1000}", "key": []}

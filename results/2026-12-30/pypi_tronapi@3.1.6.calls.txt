@@ -1,0 +1,8 @@
+CALL ok     load
+CALL ok     new client with key
+CALL ok     own address is right
+CALL ok     build TRX transfer
+CALL ok     sign (local)
+CALL ok     broadcast
+CALL ok     send_transaction
+CALL ok     online_sign

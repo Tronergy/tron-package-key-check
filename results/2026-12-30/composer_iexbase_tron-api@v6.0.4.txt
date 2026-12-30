@@ -1,0 +1,6 @@
+LOOKUP      node.test
+REQUEST     POST http://node.test/wallet/createtransaction {"owner_address":"TUEZSdKsoDHQMeZwihtdoBiN46zxhGWYdH","to_address":"TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t","amount":1000000,"visible":true}
+REQUEST     POST http://node.test/wallet/broadcasttransaction {"visible":true,"txID":"47ed3e58d8a0bf84be29716c00693b0dfcc68b878c9970dad64c95b9e4efd7a9","raw_data":{"contract":[{"parameter":{"value":{"amount":1000000,"owner_address":"TUEZSdKsoDHQMeZwihtdoBiN46zxhGWYdH","to_address":"TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"},"type_url":"type.googleapis.com/protocol.T
+
+Other hosts: none
+RESULT: key not seen in the calls we made

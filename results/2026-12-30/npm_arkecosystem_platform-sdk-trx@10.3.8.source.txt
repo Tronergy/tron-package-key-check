@@ -1,0 +1,1 @@
+https://registry.npmjs.org/@arkecosystem/platform-sdk-trx/-/platform-sdk-trx-10.3.8.tgz sha512-3oUHwLctI2XZSEQf3bPoFy10u272xrnwYN9fdxZcaw26jGdipEzDrVw4SUVHR8IrfAiN65+7H8XhwolF8hYRVg==

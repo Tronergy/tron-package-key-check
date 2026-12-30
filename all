@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Run every line of targets.txt. JOBS=2 runs two at a time.
+cd "$(dirname "$0")" && mkdir -p logs
+awk '$1 !~ /^#/ && NF { print $1 "@" $2 }' targets.txt | xargs -P "${JOBS:-1}" -I{} sh -c './check "$1" > "logs/$(printf %s "$1" | tr "/:" "__").log" 2>&1; echo "$1 exit $?"' sh {}

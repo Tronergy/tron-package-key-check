@@ -1,0 +1,13 @@
+LOOKUP      node.test
+REQUEST     POST http://node.test/wallet/getnodeinfo {}
+REQUEST     POST http://node.test/walletsolidity/getnowblock {}
+REQUEST     POST http://node.test/wallet/getsignweight {"txID":"","raw_data":{"contract":[{"parameter":{"value":{"owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","to_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","amount":1000},"type_url":"type.googleapis.com/protocol.TransferContract"},"type":"TransferContract"}],"timestamp":17986692
+REQUEST     POST http://node.test/wallet/broadcasttransaction {"txID":"24f409c5ff10ea6493f9d234b0dbdf6b4d59e31a8028e4027e03524322a43d74","raw_data":{"contract":[{"parameter":{"value":{"owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","to_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","amount":1000},"type_url":"type.googleapis.com/protocol.Tra
+REQUEST     POST http://node.test/wallet/getcontract {"value":"TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t","visible":true}
+REQUEST     POST http://node.test/wallet/getnodeinfo {}
+REQUEST     POST http://node.test/walletsolidity/getnowblock {}
+REQUEST     POST http://node.test/wallet/getsignweight {"txID":"","raw_data":{"contract":[{"parameter":{"value":{"owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","contract_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","data":"a9059cbb000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c0000000000000000000000000000000000000
+REQUEST     POST http://node.test/wallet/broadcasttransaction {"txID":"f03e1b92b4e5dc66bcd76ae2d11f5eaa187881e4790a691dd9e6e2fa605ecf9c","raw_data":{"contract":[{"parameter":{"value":{"owner_address":"41c8599111f29c1e1e061265b4af93ea1f274ad78a","contract_address":"41a614f803b6fd780986a42c78ec9c7f77e6ded13c","data":"a9059cbb000000000000000000000000a614f803b6fd7
+
+Other hosts: none
+RESULT: key not seen in the calls we made

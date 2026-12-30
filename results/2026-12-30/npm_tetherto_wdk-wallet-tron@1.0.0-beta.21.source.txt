@@ -1,0 +1,1 @@
+https://registry.npmjs.org/@tetherto/wdk-wallet-tron/-/wdk-wallet-tron-1.0.0-beta.21.tgz sha512-ZNZ4uO58v7wXkyFRzdB9Ez5MxPD1JYiwJiILQsYDCS5utiyXTs+kdsLSbcdWfrg1CNdMrhhRfGMNe+Xnxehzpw==

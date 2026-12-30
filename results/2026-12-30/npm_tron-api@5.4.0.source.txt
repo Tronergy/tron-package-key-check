@@ -1,0 +1,1 @@
+https://registry.npmjs.org/tron-api/-/tron-api-5.4.0.tgz sha512-a4dC6E2vcaZa0aBRT5djJPcoEe+4bHruutgx95r1wrYwRC+ai9ul51OujrLnSDyN3qzteB6Jc7rfawlwYyN2vg==

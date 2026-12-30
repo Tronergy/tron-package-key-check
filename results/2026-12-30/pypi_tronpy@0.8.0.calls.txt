@@ -1,0 +1,9 @@
+CALL ok     PrivateKey.fromhex
+CALL ok     own address is right
+CALL ok     sign_msg
+CALL ok     new client
+CALL ok     address from phrase
+CALL ok     generate_address with key
+CALL ok     build and sign TRX transfer
+CALL ok     send TRX transfer
+CALL ok     sign token transfer

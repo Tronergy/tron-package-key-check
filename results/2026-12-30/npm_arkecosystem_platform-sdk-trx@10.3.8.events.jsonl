@@ -1,0 +1,9 @@
+{"time": 1798669751.909, "kind": "lookup", "host": "api[.]shasta[.]trongrid[.]io", "node": false, "key": []}
+{"time": 1798669751.942, "kind": "lookup", "host": "api[.]shasta[.]trongrid[.]io", "node": false, "key": []}
+{"time": 1798669751.962, "kind": "lookup", "host": "api[.]shasta[.]trongrid[.]io", "node": false, "key": []}
+{"time": 1798669751.969, "kind": "connection", "host": "api[.]shasta[.]trongrid[.]io", "node": false, "port": 443, "ip": "198.18.0.3"}
+{"time": 1798669751.972, "kind": "connection", "host": "api[.]shasta[.]trongrid[.]io", "node": false, "port": 443, "ip": "198.18.0.3"}
+{"time": 1798669751.974, "kind": "connection", "host": "api[.]shasta[.]trongrid[.]io", "node": false, "port": 443, "ip": "198.18.0.3"}
+{"time": 1798669751.99, "kind": "request", "host": "api[.]shasta[.]trongrid[.]io", "node": false, "scheme": "https", "method": "POST", "port": 443, "path": "/wallet/getnodeinfo", "body": "", "key": []}
+{"time": 1798669751.992, "kind": "request", "host": "api[.]shasta[.]trongrid[.]io", "node": false, "scheme": "https", "method": "POST", "port": 443, "path": "/wallet/getnodeinfo", "body": "", "key": []}
+{"time": 1798669751.992, "kind": "request", "host": "api[.]shasta[.]trongrid[.]io", "node": false, "scheme": "https", "method": "POST", "port": 443, "path": "/wallet/createtransaction", "body": "{\"to_address\":\"41a614f803b6fd780986a42c78ec9c7f77e6ded13c\",\"owner_address\":\"41c8599111f29c1e1e061265b4af93ea1f274ad78a\",\"amount\":1000000}", "key": []}

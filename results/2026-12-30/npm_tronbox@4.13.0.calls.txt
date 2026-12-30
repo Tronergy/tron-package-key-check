@@ -1,0 +1,8 @@
+script says: TronBox v4.13.0
+script says: Solidity v0.8.31 (tron-solc)
+CALL ok     tronbox version
+script says: Running migration: 1_keys.js
+script says:   Running step...
+script says: script signed and sent
+script says: Saving artifacts...
+CALL ok     tronbox migrate

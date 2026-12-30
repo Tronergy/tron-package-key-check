@@ -1,0 +1,8 @@
+CALL ok     load
+CALL ok     new wallet from phrase
+CALL ok     getAccount
+CALL ok     own address is right
+CALL ok     sign message
+CALL ok     send TRX
+CALL ok     send token
+CALL ok     private key signer

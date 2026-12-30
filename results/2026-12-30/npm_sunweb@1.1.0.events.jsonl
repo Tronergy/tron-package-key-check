@@ -1,0 +1,10 @@
+{"time": 1798669118.416, "kind": "lookup", "host": "node.test", "node": true, "key": []}
+{"time": 1798669118.421, "kind": "lookup", "host": "node.test", "node": true, "key": []}
+{"time": 1798669118.454, "kind": "lookup", "host": "node.test", "node": true, "key": []}
+{"time": 1798669118.455, "kind": "connection", "host": "node.test", "node": true, "port": 80, "ip": "198.18.0.3"}
+{"time": 1798669118.455, "kind": "connection", "host": "node.test", "node": true, "port": 80, "ip": "198.18.0.3"}
+{"time": 1798669118.526, "kind": "request", "host": "node.test", "node": true, "scheme": "http", "method": "POST", "port": 80, "path": "/wallet/getnodeinfo", "body": "", "key": []}
+{"time": 1798669118.537, "kind": "request", "host": "node.test", "node": true, "scheme": "http", "method": "POST", "port": 80, "path": "/wallet/getnodeinfo", "body": "", "key": []}
+{"time": 1798669118.578, "kind": "connection", "host": "node.test", "node": true, "port": 80, "ip": "198.18.0.3"}
+{"time": 1798669118.584, "kind": "request", "host": "node.test", "node": true, "scheme": "http", "method": "POST", "port": 80, "path": "/wallet/createtransaction", "body": "{\"to_address\":\"41a614f803b6fd780986a42c78ec9c7f77e6ded13c\",\"owner_address\":\"41c8599111f29c1e1e061265b4af93ea1f274ad78a\",\"amount\":1000}", "key": []}
+{"time": 1798669118.8, "kind": "request", "host": "node.test", "node": true, "scheme": "http", "method": "POST", "port": 80, "path": "/wallet/createtransaction", "body": "{\"to_address\":\"41a614f803b6fd780986a42c78ec9c7f77e6ded13c\",\"owner_address\":\"41c8599111f29c1e1e061265b4af93ea1f274ad78a\",\"amount\":1000}", "key": []}

@@ -1,0 +1,1 @@
+https://registry.npmjs.org/@bitgo/sdk-coin-trx/-/sdk-coin-trx-4.2.26.tgz sha512-QNPGFQgdO1LAJIQAu+11alkO1BctHPt6/XY+9XeyxAdwW5VwDkZcWSR+rUgEInFcUOzA2+5cPzaHTbeEjlmFmw==

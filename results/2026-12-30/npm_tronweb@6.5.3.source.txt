@@ -1,0 +1,1 @@
+https://registry.npmjs.org/tronweb/-/tronweb-6.5.3.tgz sha512-HcXYNWUOSA+FPZukf6Mp+TNY56nJVVslqpzBLbPvFxH1pGWIvYWjyXpcQKKBDm792szAcxgjGvazbdrBL9wmKA==

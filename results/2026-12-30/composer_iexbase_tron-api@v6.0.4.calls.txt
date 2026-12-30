@@ -1,0 +1,7 @@
+CALL ok     new LocalPrivateKeySigner
+CALL ok     own address is right
+CALL ok     signDigest
+CALL ok     new client
+CALL ok     build TRX transfer
+CALL ok     sign TRX transfer
+CALL ok     broadcast

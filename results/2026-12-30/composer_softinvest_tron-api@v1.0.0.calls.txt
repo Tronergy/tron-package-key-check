@@ -1,0 +1,9 @@
+CALL ok     new client
+CALL ok     setPrivateKey
+CALL ok     setAddress
+CALL ok     generateAddress
+CALL ok     build TRX transfer
+CALL ok     signTransaction
+CALL ok     sendRawTransaction
+CALL ok     sendTransaction
+CALL failed token transfer - Error Class name must be a valid object or a string

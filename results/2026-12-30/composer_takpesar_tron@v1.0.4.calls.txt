@@ -1,0 +1,4 @@
+CALL ok     new client with key
+CALL ok     setPrivateKey
+CALL ok     generateAddress
+CALL ok     create, sign and send TRX transfer

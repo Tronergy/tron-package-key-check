@@ -1,0 +1,6 @@
+CALL ok     load
+CALL ok     new KeyPair({ prv })
+CALL ok     own address is right
+CALL ok     getKeys
+CALL ok     signMessage
+CALL ok     build and sign a transfer
